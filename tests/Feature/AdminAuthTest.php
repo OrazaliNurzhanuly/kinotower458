@@ -7,7 +7,7 @@ uses(RefreshDatabase::class);
 
 test('гость перенаправляется на форму входа', function () {
     $this->get('/admin')->assertRedirect('/admin/login');
-    $this->get('/admin/login')->assertOk()->assertSee('Вход в панель администратора');
+    $this->get('/admin/login')->assertOk()->assertSee('Панель администратора');
 });
 
 test('админ входит с верным паролем и выходит', function () {

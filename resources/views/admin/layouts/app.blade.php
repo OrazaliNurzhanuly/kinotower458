@@ -6,16 +6,17 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Админка') | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="{{ asset('css/kinotower.css') }}">
     @stack('styles')
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition dark-mode sidebar-mini layout-fixed layout-navbar-fixed">
 <div class="wrapper">
 
     {{-- Верхняя панель --}}
-    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <nav class="main-header navbar navbar-expand navbar-dark">
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
@@ -27,8 +28,10 @@
 
         <ul class="navbar-nav ml-auto">
             <li class="nav-item d-flex align-items-center mr-3">
-                <i class="fas fa-user-shield mr-2"></i>
-                {{ auth('admin')->user()->name }}
+                <span class="kt-admin-chip">
+                    <span class="kt-avatar">{{ mb_strtoupper(mb_substr(auth('admin')->user()->name, 0, 1)) }}</span>
+                    {{ auth('admin')->user()->name }}
+                </span>
             </li>
             <li class="nav-item">
                 <form action="{{ route('admin.logout') }}" method="POST">
@@ -42,10 +45,10 @@
     </nav>
 
     {{-- Боковое меню --}}
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <aside class="main-sidebar sidebar-dark-primary">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <i class="fas fa-film brand-image ml-3 mt-1"></i>
-            <span class="brand-text font-weight-light">Kinotower</span>
+            <span class="kt-logo"><i class="fas fa-play"></i></span>
+            <span class="brand-text"><b>Kino</b>tower</span>
         </a>
 
         <div class="sidebar">
