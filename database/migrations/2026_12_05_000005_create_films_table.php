@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('country_id')->nullable()
                 ->constrained('countries')->nullOnDelete();
             $table->unsignedSmallInteger('duration');      // длительность, мин
-            $table->unsignedSmallInteger('year_of_issue'); // год выпуска
+            $table->year('year_of_issue');             // год выпуска
             $table->unsignedTinyInteger('age')->default(0); // возрастное ограничение, 0/6/12/16/18
             $table->string('link_img')->nullable();
             $table->string('link_kinopoisk')->nullable();
@@ -24,7 +24,7 @@ return new class extends Migration
         });
 
         // Связь «многие ко многим»: фильм ↔ категории
-        Schema::create('category_film', function (Blueprint $table) {
+        Schema::create('categories_films', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->foreignId('film_id')->constrained()->cascadeOnDelete();
@@ -34,7 +34,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('category_film');
+        Schema::dropIfExists('categories_films');
         Schema::dropIfExists('films');
     }
 };

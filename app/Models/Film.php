@@ -29,10 +29,10 @@ class Film extends Model
         return $this->belongsTo(Country::class);
     }
 
-    /** Таблица-связка category_film (имя по соглашению Laravel) */
+    /** Таблица-связка categories_films (имя задано явно, т.к. отличается от соглашения Laravel) */
     public function categories(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class, 'categories_films');
     }
 
     public function reviews(): HasMany

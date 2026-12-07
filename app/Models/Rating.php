@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Rating extends Model
 {
-    protected $fillable = ['film_id', 'user_id', 'ball'];
+    protected $fillable = ['film_id', 'user_id', 'grade'];
 
     public function film(): BelongsTo
     {

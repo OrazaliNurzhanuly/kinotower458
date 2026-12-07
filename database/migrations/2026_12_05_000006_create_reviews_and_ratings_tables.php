@@ -22,7 +22,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('film_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->unsignedTinyInteger('ball'); // оценка 1–5
+            $table->unsignedTinyInteger('grade'); // оценка 1–5
             $table->timestamps();
             $table->unique(['film_id', 'user_id']); // одна оценка от пользователя
         });

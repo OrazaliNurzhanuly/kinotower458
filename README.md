@@ -30,7 +30,7 @@ php artisan serve
 
 ## Что сделано
 
-- **Миграции:** `genders`, `users` (+ `fio`, `birthday`, `gender_id`, soft delete), `categories` (иерархия через `parent_id`), `countries`, `films`, `category_film`, `reviews`, `ratings`, `admins`.
+- **Миграции:** `genders`, `users` (+ `fio`, `birthday`, `gender_id`, soft delete), `categories` (иерархия через `parent_id`), `countries`, `films`, `categories_films`, `reviews`, `ratings`, `admins`.
 - **Сиды и фабрики:** `genders`, `categories`, `countries`, `admins`.
 - **Модели и связи:** `Gender`, `User`, `Category`, `Country`, `Film`, `Review`, `Rating`, `Admin`; `SoftDeletes` у `User`, `Category`, `Film`, `Review`.
 - **Аутентификация:** гард и провайдер `admin` в `config/auth.php`, `RouteServiceProvider` → `routes/admin.php`, группа middleware `admin` в `bootstrap/app.php`, `Admin\AuthController` (`index`, `login`, `logout`).
