@@ -35,4 +35,18 @@ php artisan serve
 - **Модели и связи:** `Gender`, `User`, `Category`, `Country`, `Film`, `Review`, `Rating`, `Admin`; `SoftDeletes` у `User`, `Category`, `Film`, `Review`.
 - **Аутентификация:** гард и провайдер `admin` в `config/auth.php`, `RouteServiceProvider` → `routes/admin.php`, группа middleware `admin` в `bootstrap/app.php`, `Admin\AuthController` (`index`, `login`, `logout`).
 - **Шаблоны:** `resources/views/admin/layouts/app.blade.php`, `admin/auth/login.blade.php`, `admin/dashboard.blade.php`.
-- **Тесты:** `php artisan test` (вход, выход, неверный пароль).
+- **Тесты:** `php artisan test` (вход, выход, неверный пароль, все CRUD-операции).
+
+## CRUD админки
+
+Демо-данные (14 фильмов, пользователи, отзывы, оценки): `php artisan db:seed --class=DemoSeeder`.
+
+| Раздел | Контроллер | Маршруты |
+|---|---|---|
+| Страны | `Admin\CountryController` | `Route::resource('countries')->except(['show'])` |
+| Жанры | `Admin\CategoryController` | `Route::resource('categories')->except(['show'])` |
+| Фильмы (фильтр по стране/жанру, пагинация) | `Admin\FilmController` | `Route::resource('films')` |
+| Жанры фильма | `Admin\CategoryFilmController` | `Route::resource('films.categories')->only([...])` |
+| Пользователи (удаление, восстановление) | `Admin\UserController` | `users` index/destroy + `users/{user}/restore` |
+| Отзывы (все / фильма, одобрение) | `Admin\ReviewFilmController` | `reviews`, `reviews/{review}/approved` |
+| Оценки (все / фильма) | `Admin\RatingFilmController` | `ratings`, `ratings/{rating}` |

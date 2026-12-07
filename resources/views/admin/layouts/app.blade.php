@@ -59,12 +59,33 @@
                         </a>
                     </li>
                     <li class="nav-header">КОНТЕНТ</li>
-                    <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Фильмы</p></a></li>
-                    <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-tags"></i><p>Категории</p></a></li>
-                    <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-globe"></i><p>Страны</p></a></li>
+                    @php
+                        $menu = [
+                            ['admin.films.index', 'admin.films.*', 'fa-film', 'Фильмы'],
+                            ['admin.categories.index', 'admin.categories.*', 'fa-tags', 'Жанры'],
+                            ['admin.countries.index', 'admin.countries.*', 'fa-globe', 'Страны'],
+                        ];
+                        $menuUsers = [
+                            ['admin.users.index', 'admin.users.*', 'fa-users', 'Пользователи'],
+                            ['admin.reviews.index', 'admin.reviews.*', 'fa-comments', 'Отзывы'],
+                            ['admin.ratings.index', 'admin.ratings.*', 'fa-star', 'Оценки'],
+                        ];
+                    @endphp
+                    @foreach ($menu as [$route, $pattern, $icon, $label])
+                        <li class="nav-item">
+                            <a href="{{ route($route) }}" class="nav-link {{ request()->routeIs($pattern) ? 'active' : '' }}">
+                                <i class="nav-icon fas {{ $icon }}"></i><p>{{ $label }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                     <li class="nav-header">ПОЛЬЗОВАТЕЛИ</li>
-                    <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Пользователи</p></a></li>
-                    <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-comments"></i><p>Отзывы</p></a></li>
+                    @foreach ($menuUsers as [$route, $pattern, $icon, $label])
+                        <li class="nav-item">
+                            <a href="{{ route($route) }}" class="nav-link {{ request()->routeIs($pattern) ? 'active' : '' }}">
+                                <i class="nav-icon fas {{ $icon }}"></i><p>{{ $label }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
             </nav>
         </div>
@@ -73,13 +94,27 @@
     {{-- Контент --}}
     <div class="content-wrapper">
         <div class="content-header">
-            <div class="container-fluid">
+            <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap">
                 <h1 class="m-0">@yield('title', 'Админка')</h1>
+                <div>@yield('actions')</div>
             </div>
         </div>
 
         <section class="content">
             <div class="container-fluid">
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        <i class="icon fas fa-check"></i> {{ session('success') }}
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        <i class="icon fas fa-ban"></i> {{ session('error') }}
+                    </div>
+                @endif
+
                 @yield('content')
             </div>
         </section>

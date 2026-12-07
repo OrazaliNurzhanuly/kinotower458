@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Ссылки пагинации в разметке Bootstrap 4 (её использует AdminLTE 3)
+        \Illuminate\Pagination\Paginator::useBootstrapFour();
     }
 }
