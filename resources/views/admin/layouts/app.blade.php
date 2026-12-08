@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Админка') | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
     <link rel="stylesheet" href="{{ asset('css/kinotower.css') }}">
@@ -28,15 +28,12 @@
 
         <ul class="navbar-nav ml-auto">
             <li class="nav-item d-flex align-items-center mr-3">
-                <span class="kt-admin-chip">
-                    <span class="kt-avatar">{{ mb_strtoupper(mb_substr(auth('admin')->user()->name, 0, 1)) }}</span>
-                    {{ auth('admin')->user()->name }}
-                </span>
+                <span class="kt-admin">Вы вошли как <b>{{ auth('admin')->user()->name }}</b></span>
             </li>
             <li class="nav-item">
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                    <button type="submit" class="btn btn-default btn-sm">
                         <i class="fas fa-sign-out-alt"></i> Выйти
                     </button>
                 </form>
@@ -47,8 +44,8 @@
     {{-- Боковое меню --}}
     <aside class="main-sidebar sidebar-dark-primary">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <span class="kt-logo"><i class="fas fa-play"></i></span>
-            <span class="brand-text"><b>Kino</b>tower</span>
+            <span class="kt-mark" aria-hidden="true"></span>
+            <span class="brand-text">Kinotower</span>
         </a>
 
         <div class="sidebar">
@@ -58,10 +55,10 @@
                         <a href="{{ route('admin.dashboard') }}"
                            class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
-                            <p>Панель управления</p>
+                            <p>Обзор</p>
                         </a>
                     </li>
-                    <li class="nav-header">КОНТЕНТ</li>
+                    <li class="nav-header">Каталог</li>
                     @php
                         $menu = [
                             ['admin.films.index', 'admin.films.*', 'fa-film', 'Фильмы'],
@@ -81,7 +78,7 @@
                             </a>
                         </li>
                     @endforeach
-                    <li class="nav-header">ПОЛЬЗОВАТЕЛИ</li>
+                    <li class="nav-header">Зрители</li>
                     @foreach ($menuUsers as [$route, $pattern, $icon, $label])
                         <li class="nav-item">
                             <a href="{{ route($route) }}" class="nav-link {{ request()->routeIs($pattern) ? 'active' : '' }}">

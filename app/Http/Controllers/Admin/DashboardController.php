@@ -9,7 +9,7 @@ use App\Models\Review;
 use App\Models\User;
 
 /**
- * Главная страница админки: счётчики, топ фильмов по рейтингу и свежие отзывы.
+ * Главная страница админки: счётчики, топ фильмов по рейтингу и очередь модерации отзывов.
  * Один экшен — поэтому контроллер «invokable» (метод __invoke).
  */
 class DashboardController extends Controller
@@ -33,8 +33,13 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        $latestReviews = Review::with(['user', 'film'])->latest()->take(5)->get();
+        // Очередь модерации: самые свежие неодобренные отзывы
+        $pendingReviews = Review::with(['user', 'film'])
+            ->where('is_approved', false)
+            ->latest()
+            ->take(5)
+            ->get();
 
-        return view('admin.dashboard', compact('stats', 'topFilms', 'latestReviews'));
+        return view('admin.dashboard', compact('stats', 'topFilms', 'pendingReviews'));
     }
 }

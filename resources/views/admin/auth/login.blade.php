@@ -5,60 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
     <link rel="stylesheet" href="{{ asset('css/kinotower.css') }}">
 </head>
 <body>
-<div class="kt-login">
+<main class="kt-login">
     <div class="kt-login-box">
         <div class="kt-brand">
-            <span class="kt-logo"><i class="fas fa-play"></i></span>
-            <span class="brand-text"><b>Kino</b>tower</span>
+            <span class="kt-mark" aria-hidden="true"></span>
+            <span class="brand-text">Kinotower</span>
         </div>
-        <p class="kt-sub">Панель администратора</p>
 
-        <form action="{{ route('admin.login.submit') }}" method="POST">
-            @csrf
+        <div class="card">
+            <div class="card-body">
+                <h1>Панель администратора</h1>
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <div class="input-group">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                <form action="{{ route('admin.login.submit') }}" method="POST">
+                    @csrf
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
+                               class="form-control @error('email') is-invalid @enderror"
+                               autocomplete="username" required autofocus>
+                        @error('email')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}"
-                           class="form-control @error('email') is-invalid @enderror"
-                           placeholder="admin@kinotower.test" required autofocus>
-                    @error('email')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
-            </div>
 
-            <div class="form-group">
-                <label for="password">Пароль</label>
-                <div class="input-group">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password"
+                               class="form-control @error('password') is-invalid @enderror"
+                               autocomplete="current-password" required>
+                        @error('password')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
-                    <input type="password" id="password" name="password"
-                           class="form-control @error('password') is-invalid @enderror"
-                           placeholder="••••••••" required>
-                    @error('password')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+
+                    <label class="kt-check">
+                        <input type="checkbox" name="remember"> Запомнить меня на этом компьютере
+                    </label>
+
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
             </div>
-
-            <label class="kt-check">
-                <input type="checkbox" name="remember"> Запомнить меня
-            </label>
-
-            <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt mr-1"></i> Войти</button>
-        </form>
+        </div>
     </div>
-</div>
+</main>
 </body>
 </html>
