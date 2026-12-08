@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Админка') | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
     <link rel="stylesheet" href="{{ asset('css/kinotower.css') }}">
@@ -44,7 +44,7 @@
     {{-- Боковое меню --}}
     <aside class="main-sidebar sidebar-dark-primary">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <span class="kt-mark" aria-hidden="true"></span>
+            <img src="{{ asset('img/3d-glasses.svg') }}" alt="" class="kt-glasses">
             <span class="brand-text">Kinotower</span>
         </a>
 
@@ -122,7 +122,7 @@
 
     <footer class="main-footer">
         <strong>Kinotower</strong> &copy; {{ date('Y') }}
-        <div class="float-right d-none d-sm-inline-block">Laravel {{ app()->version() }}</div>
+        <div class="float-right d-none d-md-inline-block">@include('admin.partials.credits')</div>
     </footer>
 </div>
 

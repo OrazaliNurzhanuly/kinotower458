@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
     <link rel="stylesheet" href="{{ asset('css/kinotower.css') }}">
@@ -14,13 +14,13 @@
 <main class="kt-login">
     <div class="kt-login-box">
         <div class="kt-brand">
-            <span class="kt-mark" aria-hidden="true"></span>
+            <img src="{{ asset('img/3d-glasses.svg') }}" alt="" class="kt-glasses">
             <span class="brand-text">Kinotower</span>
         </div>
 
         <div class="card">
             <div class="card-body">
-                <h1>Панель администратора</h1>
+                <h1><img src="{{ asset('img/clapper.png') }}" alt="">Панель администратора</h1>
 
                 <form action="{{ route('admin.login.submit') }}" method="POST">
                     @csrf
@@ -53,6 +53,7 @@
                 </form>
             </div>
         </div>
+        <p class="kt-credits">@include('admin.partials.credits')</p>
     </div>
 </main>
 </body>

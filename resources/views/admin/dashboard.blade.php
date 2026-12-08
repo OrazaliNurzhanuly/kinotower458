@@ -3,7 +3,8 @@
 @section('title', 'Панель управления')
 
 @section('content')
-    <div class="kt-stats">
+    <div class="kt-marquee">
+        <img src="{{ asset('img/popcorn.png') }}" alt="">
         <a href="{{ route('admin.films.index') }}" class="kt-stat"><strong>{{ $stats['films'] }}</strong>фильмов в каталоге</a>
         <a href="{{ route('admin.categories.index') }}" class="kt-stat"><strong>{{ $stats['categories'] }}</strong>жанров</a>
         <a href="{{ route('admin.users.index') }}" class="kt-stat"><strong>{{ $stats['users'] }}</strong>зрителей</a>
@@ -28,7 +29,7 @@
                         <tbody>
                         @forelse ($topFilms as $film)
                             <tr>
-                                <td class="kt-place">{{ $loop->iteration }}</td>
+                                <td class="kt-place"><span>{{ $loop->iteration }}</span></td>
                                 <td>
                                     <a href="{{ route('admin.films.show', $film) }}" class="kt-film">{{ $film->name }}</a>
                                     <div class="small text-muted">{{ $film->country?->name ?? 'Страна не указана' }}, {{ $film->year_of_issue }}</div>
@@ -61,7 +62,7 @@
                     <a href="{{ route('admin.reviews.index', ['status' => 'pending']) }}" class="ml-auto small">Все отзывы на проверке</a>
                 </div>
                 @if ($pendingReviews->isEmpty())
-                    <div class="kt-empty">Все отзывы проверены</div>
+                    <div class="kt-empty"><img src="{{ asset('img/popcorn.png') }}" alt="">Все отзывы проверены, можно брать попкорн</div>
                 @else
                     <ul class="kt-queue">
                         @foreach ($pendingReviews as $review)
