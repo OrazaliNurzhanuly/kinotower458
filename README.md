@@ -37,6 +37,25 @@ php artisan serve
 - **Шаблоны:** `resources/views/admin/layouts/app.blade.php`, `admin/auth/login.blade.php`, `admin/dashboard.blade.php`.
 - **Тесты:** `php artisan test` (вход, выход, неверный пароль, все CRUD-операции).
 
+## REST API (`/api/v1`)
+
+Токены — Laravel Sanctum, заголовок `Authorization: Bearer <token>`. Ошибки всегда в JSON.
+
+| Метод | URL | Доступ |
+|---|---|---|
+| GET | `/films` (page, size, sortBy=name\|year\|rating, sortDir, category, country, search) | открыт |
+| GET | `/films/{id}`, `/films/{id}/reviews` | открыт |
+| GET | `/categories`, `/countries`, `/genders` | открыт |
+| POST | `/auth/signup`, `/auth/signin` | открыт |
+| POST | `/auth/signout` | токен |
+| GET | `/users/{id}` | токен, только свой |
+| PUT / DELETE | `/users` | токен |
+| GET / POST | `/users/{user-id}/reviews`, `/users/{user-id}/ratings` | токен, только свой |
+| DELETE | `/users/{user-id}/reviews/{id}`, `/users/{user-id}/ratings/{id}` | токен, только свой |
+
+Код: `routes/api.php`, `app/Http/Controllers/Api/`, `app/Http/Resources/`. Тесты: `tests/Feature/Api/`.
+В базе оценка хранится в поле `grade`; в API она принимается как `ball` и отдаётся как `score` — по спецификации.
+
 ## CRUD админки
 
 Демо-данные (14 фильмов, пользователи, отзывы, оценки): `php artisan db:seed --class=DemoSeeder`.
