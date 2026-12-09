@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\FilmIndexRequest;
 use App\Http\Resources\FilmResource;
 use App\Models\Film;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class FilmController extends Controller
 {
@@ -19,17 +18,9 @@ class FilmController extends Controller
     ];
 
     /** GET /films — список с поиском, фильтрами, сортировкой и пагинацией */
-    public function index(Request $request): JsonResponse
+    public function index(FilmIndexRequest $request): JsonResponse
     {
-        $params = $request->validate([
-            'page' => ['integer', 'min:1'],
-            'size' => ['integer', 'min:1'],
-            'sortBy' => [Rule::in(array_keys(self::SORT_COLUMNS))],
-            'sortDir' => [Rule::in(['asc', 'desc'])],
-            'category' => ['integer', 'min:0'],
-            'country' => ['integer', 'min:0'],
-            'search' => ['nullable', 'string', 'max:150'],
-        ]);
+        $params = $request->validated();
 
         $page = (int) ($params['page'] ?? 1);
         $size = (int) ($params['size'] ?? 10);

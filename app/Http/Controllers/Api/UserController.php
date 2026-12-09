@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Concerns\ResolvesOwnUser;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\UpdateUserRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Validation\Rule;
 
 /** Личный кабинет: просмотр, изменение и удаление своего аккаунта */
 class UserController extends Controller
@@ -31,18 +31,9 @@ class UserController extends Controller
     }
 
     /** PUT /users — меняет данные текущего пользователя */
-    public function update(Request $request): JsonResponse
+    public function update(UpdateUserRequest $request): JsonResponse
     {
-        $user = $request->user();
-
-        $data = $request->validate([
-            'fio' => ['required', 'string', 'min:2', 'max:150'],
-            'email' => ['required', 'email', 'min:4', 'max:50', Rule::unique('users', 'email')->ignore($user->id)],
-            'birthday' => ['required', 'date'],
-            'gender_id' => ['required', 'integer', Rule::exists('genders', 'id')],
-        ]);
-
-        $user->update($data);
+        $request->user()->update($request->validated());
 
         return response()->json(['status' => 'success']);
     }

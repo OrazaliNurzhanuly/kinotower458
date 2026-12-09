@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Concerns\ResolvesOwnUser;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\StoreReviewRequest;
 use App\Http\Resources\UserReviewResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Validation\Rule;
 
 /** Отзывы пользователя: список, добавление, удаление */
 class UserReviewController extends Controller
@@ -26,16 +26,10 @@ class UserReviewController extends Controller
     }
 
     /** POST /users/{user-id}/reviews — новый отзыв уходит на модерацию (is_approved = 0) */
-    public function store(Request $request, string $userId): JsonResponse
+    public function store(StoreReviewRequest $request): JsonResponse
     {
-        $user = $this->ownUser($request, $userId);
-
-        $data = $request->validate([
-            'film_id' => ['required', 'integer', Rule::exists('films', 'id')->whereNull('deleted_at')],
-            'message' => ['required', 'string', 'min:4', 'max:1024'],
-        ]);
-
-        $review = $user->reviews()->create([...$data, 'is_approved' => false]);
+        // StoreReviewRequest уже проверил, что {user-id} — это текущий пользователь
+        $review = $request->user()->reviews()->create([...$request->validated(), 'is_approved' => false]);
 
         return response()->json((new UserReviewResource($review->load('film')))->resolve(), 201);
     }
