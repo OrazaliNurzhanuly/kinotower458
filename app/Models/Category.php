@@ -27,6 +27,12 @@ class Category extends Model
         return $this->hasMany(Category::class, 'parent_id');
     }
 
+    /** id самого жанра и его прямых подкатегорий — их нельзя выбрать родителем (будет цикл) */
+    public function forbiddenParentIds(): array
+    {
+        return $this->children()->pluck('id')->push($this->id)->all();
+    }
+
     public function films(): BelongsToMany
     {
         return $this->belongsToMany(Film::class, 'categories_films');

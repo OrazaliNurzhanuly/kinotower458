@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ReviewFilterRequest;
 use App\Models\Film;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ReviewFilmController extends Controller
@@ -15,12 +15,9 @@ class ReviewFilmController extends Controller
      * Все отзывы или отзывы выбранного фильма (?film_id=…).
      * Дополнительный фильтр status: pending — на модерации, approved — одобренные.
      */
-    public function index(Request $request): View
+    public function index(ReviewFilterRequest $request): View
     {
-        $filters = $request->validate([
-            'film_id' => ['nullable', 'integer'],
-            'status' => ['nullable', 'in:pending,approved'],
-        ]);
+        $filters = $request->validated();
 
         $film = isset($filters['film_id']) ? Film::withTrashed()->find($filters['film_id']) : null;
 

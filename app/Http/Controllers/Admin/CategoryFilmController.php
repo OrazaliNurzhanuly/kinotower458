@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\AttachCategoryRequest;
 use App\Models\Category;
 use App\Models\Film;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -35,23 +34,9 @@ class CategoryFilmController extends Controller
     }
 
     /** Добавление жанра к фильму — запись в categories_films */
-    public function store(Request $request, Film $film): RedirectResponse
+    public function store(AttachCategoryRequest $request, Film $film): RedirectResponse
     {
-        $data = $request->validate([
-            'category_id' => [
-                'required',
-                'integer',
-                Rule::exists('categories', 'id')->whereNull('deleted_at'),
-                // жанр ещё не привязан к этому фильму
-                Rule::unique('categories_films')->where('film_id', $film->id),
-            ],
-        ], [
-            'category_id.required' => 'Выберите жанр',
-            'category_id.exists' => 'Жанр не найден',
-            'category_id.unique' => 'Этот жанр уже есть у фильма',
-        ]);
-
-        $film->categories()->attach($data['category_id']);
+        $film->categories()->attach($request->validated('category_id'));
 
         return redirect()->route('admin.films.categories.index', $film)->with('success', 'Жанр добавлен к фильму');
     }

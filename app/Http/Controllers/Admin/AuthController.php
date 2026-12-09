@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,16 +18,9 @@ class AuthController extends Controller
     }
 
     /** Обработка формы входа */
-    public function login(Request $request): RedirectResponse
+    public function login(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ], [
-            'email.required' => 'Введите email',
-            'email.email' => 'Некорректный email',
-            'password.required' => 'Введите пароль',
-        ]);
+        $credentials = $request->validated();
 
         // Проверяем email+пароль по таблице admins через гард 'admin'
         if (Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {

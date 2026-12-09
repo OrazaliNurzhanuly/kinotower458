@@ -3,18 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\RatingFilterRequest;
 use App\Models\Film;
 use App\Models\Rating;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class RatingFilmController extends Controller
 {
     /** Все оценки или оценки выбранного фильма (?film_id=…) */
-    public function index(Request $request): View
+    public function index(RatingFilterRequest $request): View
     {
-        $filters = $request->validate(['film_id' => ['nullable', 'integer']]);
+        $filters = $request->validated();
 
         $film = isset($filters['film_id']) ? Film::withTrashed()->find($filters['film_id']) : null;
 

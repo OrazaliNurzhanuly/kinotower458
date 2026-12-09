@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\CountryRequest;
 use App\Models\Country;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class CountryController extends Controller
@@ -26,13 +25,9 @@ class CountryController extends Controller
     }
 
     /** Сохранение новой страны */
-    public function store(Request $request): RedirectResponse
+    public function store(CountryRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:100', 'unique:countries,name'],
-        ], $this->messages());
-
-        Country::create($data);
+        Country::create($request->validated());
 
         return redirect()->route('admin.countries.index')->with('success', 'Страна добавлена');
     }
@@ -44,14 +39,9 @@ class CountryController extends Controller
     }
 
     /** Сохранение изменений */
-    public function update(Request $request, Country $country): RedirectResponse
+    public function update(CountryRequest $request, Country $country): RedirectResponse
     {
-        $data = $request->validate([
-            // ignore — чтобы страна не конфликтовала сама с собой при проверке уникальности
-            'name' => ['required', 'string', 'max:100', Rule::unique('countries', 'name')->ignore($country)],
-        ], $this->messages());
-
-        $country->update($data);
+        $country->update($request->validated());
 
         return redirect()->route('admin.countries.index')->with('success', 'Страна изменена');
     }
@@ -62,14 +52,5 @@ class CountryController extends Controller
         $country->delete();
 
         return redirect()->route('admin.countries.index')->with('success', 'Страна удалена');
-    }
-
-    private function messages(): array
-    {
-        return [
-            'name.required' => 'Введите название страны',
-            'name.max' => 'Не длиннее :max символов',
-            'name.unique' => 'Такая страна уже есть',
-        ];
     }
 }

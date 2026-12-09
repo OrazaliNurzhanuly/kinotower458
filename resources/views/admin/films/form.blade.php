@@ -32,7 +32,7 @@
                     <div class="form-group col-md-6">
                         <label for="age">Возрастное ограничение *</label>
                         <select id="age" name="age" class="form-control @error('age') is-invalid @enderror" required>
-                            @foreach (\App\Http\Controllers\Admin\FilmController::AGES as $age)
+                            @foreach (\App\Models\Film::AGES as $age)
                                 <option value="{{ $age }}" @selected(old('age', $film->age) == $age)>{{ $age }}+</option>
                             @endforeach
                         </select>

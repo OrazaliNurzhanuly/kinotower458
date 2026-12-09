@@ -13,6 +13,9 @@ class Film extends Model
 {
     use HasFactory, SoftDeletes;
 
+    /** Допустимые возрастные ограничения */
+    public const AGES = [0, 6, 12, 16, 18];
+
     protected $fillable = [
         'name',
         'country_id',
